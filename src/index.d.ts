@@ -78,6 +78,11 @@ declare namespace Vide {
 	 * @see https://centau.github.io/vide/api/strict-mode
 	 */
 	let strict: boolean;
+	/**
+	 * When enabled, Vide will default to creating instance properties.
+	 */
+	let defaults: boolean;
+	let defer_nested_properties: boolean;
 
 	/**
 	 * Creates a new stable scope, where creation of effects can be tracked

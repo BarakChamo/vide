@@ -1,0 +1,15 @@
+std = "roblox"
+
+[config]
+
+[rules]
+# Enforce strict typing
+unscoped_variables = "deny"
+undefined_variable = "deny"
+unused_variable = "deny"
+shadowing = "deny"
+incorrect_standard_library_use = "deny"
+mixed_table = "deny"
+almost_swapped = "deny"
+deprecated = "deny"
+duplicate_keys = "deny"

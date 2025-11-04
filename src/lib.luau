@@ -20,8 +20,10 @@ local values = require "./values"
 local spring, update_springs = require "./spring"()
 local action = require "./action"()
 local changed = require "./changed"
-local timeout, update_timeouts = require "./timeout"()
+local _timeout, update_timeouts = require "./timeout"()
 local flags = require "./flags"
+local components = require "./components"
+local jsx = require "./jsx"
 
 export type Source<T> = source.Source<T>
 export type source<T> = Source<T>
@@ -30,15 +32,15 @@ export type context<T> = Context<T>
 
 local function step(dt: number)
     if game then debug.profilebegin("VIDE STEP") end
-
     if game then debug.profilebegin("VIDE SPRING") end
+
     update_springs(dt)
     if game then debug.profileend() end
-
     if game then debug.profilebegin("VIDE SCHEDULER") end
-    update_timeouts(dt)
-    if game then debug.profileend() end
 
+    update_timeouts(dt)
+    
+    if game then debug.profileend() end
     if game then debug.profileend() end
 end
 
@@ -51,7 +53,7 @@ local vide = {
 
     -- core
     root = root,
-    --branch = branch,
+    branch = branch,
     mount = mount,
     create = create,
     source = source,
@@ -96,7 +98,18 @@ local vide = {
             stepped = nil
         end
         step(dt)
-    end
+    end,
+
+    -- typescript
+    jsx = jsx,
+    match = switch,
+    Fragment = components.Fragment,
+    Switch = components.Switch,
+    Case = components.Case,
+    For = components.For,
+    Index = components.Index,
+    Show = components.Show,
+    Provider = components.Provider,
 }
 
 setmetatable(vide :: any, {

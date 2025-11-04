@@ -1,5 +1,7 @@
 local context = require(script.Parent.context)
-local indexes, values = require(script.Parent.maps)()
+local indexes = require(script.Parent.indexes)
+local values = require(script.Parent.values)
+-- local indexes, values = require(script.Parent.maps)()
 local show = require(script.Parent.show)
 local switch = require(script.Parent.switch)
 
